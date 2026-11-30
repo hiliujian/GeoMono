@@ -76,6 +76,9 @@ class MonodepthOptions:
                                  type=int,
                                  default=18,
                                  help="resnet layers of the pose encoder")
+        self.parser.add_argument("--depth_backbone", type=str, default="mpvit_small",
+                                 choices=["mpvit_small", "resnet18", "resnet50"],
+                                 help="depth encoder architecture")
         self.parser.add_argument("--dataset",
                                  type=str,
                                  help="dataset to train on",

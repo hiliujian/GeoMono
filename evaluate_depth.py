@@ -1,6 +1,7 @@
 from __future__ import absolute_import, division, print_function
 
 import os
+import json
 import cv2
 from networks import mpvit
 import numpy as np
@@ -89,9 +90,17 @@ def evaluate(opt):
         dataloader = DataLoader(dataset, 8, shuffle=False, num_workers=opt.num_workers,
                                 pin_memory=True, drop_last=False)
 
-        encoder = mpvit.mpvit_small()
-        encoder.num_ch_enc = [64,128,216,288,288]
-        depth_decoder = networks.DepthDecoder()
+        run_options = os.path.join(os.path.dirname(opt.load_weights_folder), "opt.json")
+        backbone = opt.depth_backbone
+        if os.path.isfile(run_options):
+            with open(run_options) as stream:
+                backbone = json.load(stream).get("depth_backbone", "mpvit_small")
+        if backbone == "mpvit_small":
+            encoder = mpvit.mpvit_small()
+            encoder.num_ch_enc = [64, 128, 216, 288, 288]
+        else:
+            encoder = networks.ResnetEncoder(int(backbone[6:]), False)
+        depth_decoder = networks.DepthDecoder(encoder.num_ch_enc)
 
         encoder.cuda()
         encoder.eval()

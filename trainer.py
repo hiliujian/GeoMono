@@ -90,8 +90,14 @@ class Trainer:
         if self.opt.use_stereo:
             self.opt.frame_ids.append("s")      
 
-        self.models["encoder"] = mpvit.mpvit_small()
-        self.models["encoder"].num_ch_enc = [64,128,216,288,288]
+        depth_backbone = getattr(self.opt, "depth_backbone", "mpvit_small")
+        if depth_backbone == "mpvit_small":
+            self.models["encoder"] = mpvit.mpvit_small()
+            self.models["encoder"].num_ch_enc = [64, 128, 216, 288, 288]
+        else:
+            self.models["encoder"] = resnet_encoder.ResnetEncoder(
+                int(depth_backbone[6:]),
+                self.opt.weights_init == "pretrained")
         self.models["encoder"].to(self.device)
  
         self.models["depth"] = networks.DepthDecoder(
