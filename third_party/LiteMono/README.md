@@ -1,0 +1,3 @@
+Lite-Mono encoder from https://github.com/noahzn/Lite-Mono, under the accompanying MIT license.
+
+The encoder exposes its existing half-resolution stem and an average-pooled last-stage feature when `pyramid=True`, for the five-level GeoMono decoder. The wrapper projects the stem from 48 to the decoder's required 64 channels using a trainable 1x1 convolution, initialized for training. Its native three feature maps and parameters are unchanged. The ImageNet checkpoint omits the unused `DilatedConv.norm` parameters; those retain their constructor initialization. Classification-only parameters are not loaded.
