@@ -1,4 +1,4 @@
-# Exploiting Ground Geometry for Self-Supervised Monocular Depth Estimation in Dynamic Scenes (GeoMono)
+# Exploiting Ground Geometry for Self-Supervised Monocular Depth Estimation in Dynamic Scenes
 
 ## ⏳ Training
 
